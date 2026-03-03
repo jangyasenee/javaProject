@@ -24,6 +24,34 @@
       "nickname": "John",
       "email": "john@example.com",
       "password": "johnpass"
+    },
+    {
+      "id": "8b20",
+      "username": "jangyaseneeroutray",
+      "nickname": "jagii",
+      "email": "jangyaseneeroutray@gmail.com",
+      "password": "12345"
+    },
+    {
+      "id": "560c",
+      "username": "gayatree",
+      "nickname": "ruby",
+      "email": "gayatree@gmail.com",
+      "password": "123"
+    },
+    {
+      "id": "d437",
+      "username": "jyoti",
+      "nickname": "Ritu",
+      "email": "jyoti@gmail.com",
+      "password": "147"
+    },
+    {
+      "id": "15df",
+      "username": "priyanka",
+      "nickname": "rinky",
+      "email": "ppbiswal@gmail.com",
+      "password": "159"
     }
   ]
 }

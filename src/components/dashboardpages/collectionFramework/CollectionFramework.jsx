@@ -169,27 +169,33 @@ System.out.println(items.contains("Pen")); // true`,
             {
               aspect: "boolean add(Object o)",
               array: "Adds the specified element to the collection",
-              collection: "list.add(\"Java\"); // Returns true if added successfully",
+              collection:
+                'list.add("Java"); // Returns true if added successfully',
             },
             {
               aspect: "boolean addAll(Collection c)",
               array: "Adds all elements from specified collection",
-              collection: "list1.addAll(list2); // Adds all elements of list2 to list1",
+              collection:
+                "list1.addAll(list2); // Adds all elements of list2 to list1",
             },
             {
               aspect: "boolean remove(Object o)",
               array: "Removes the specified element from collection",
-              collection: "list.remove(\"Java\"); // Returns true if element was removed",
+              collection:
+                'list.remove("Java"); // Returns true if element was removed',
             },
             {
               aspect: "boolean removeAll(Collection c)",
-              array: "Removes all elements that are contained in specified collection",
+              array:
+                "Removes all elements that are contained in specified collection",
               collection: "list1.removeAll(list2); // Removes common elements",
             },
             {
               aspect: "boolean retainAll(Collection c)",
-              array: "Retains only elements that are contained in specified collection",
-              collection: "list1.retainAll(list2); // Keeps only common elements",
+              array:
+                "Retains only elements that are contained in specified collection",
+              collection:
+                "list1.retainAll(list2); // Keeps only common elements",
             },
             {
               aspect: "void clear()",
@@ -199,17 +205,18 @@ System.out.println(items.contains("Pen")); // true`,
             {
               aspect: "boolean contains(Object o)",
               array: "Returns true if collection contains specified element",
-              collection: "boolean found = list.contains(\"Java\");",
+              collection: 'boolean found = list.contains("Java");',
             },
             {
               aspect: "boolean containsAll(Collection c)",
-              array: "Returns true if collection contains all elements of specified collection",
+              array:
+                "Returns true if collection contains all elements of specified collection",
               collection: "boolean hasAll = list1.containsAll(list2);",
             },
             {
               aspect: "boolean isEmpty()",
               array: "Returns true if collection contains no elements",
-              collection: "if(list.isEmpty()) { System.out.println(\"Empty\"); }",
+              collection: 'if(list.isEmpty()) { System.out.println("Empty"); }',
             },
             {
               aspect: "int size()",
@@ -224,7 +231,8 @@ System.out.println(items.contains("Pen")); // true`,
             {
               aspect: "Object[] toArray()",
               array: "Converts collection to array",
-              collection: "Object[] arr = list.toArray(); // Collection to array",
+              collection:
+                "Object[] arr = list.toArray(); // Collection to array",
             },
           ],
         },
@@ -341,8 +349,8 @@ const PointItem = ({ point }) => {
       point.type === "syntax"
         ? "Syntax:"
         : point.type === "example"
-        ? "Example:"
-        : "Code:";
+          ? "Example:"
+          : "Code:";
     return (
       <li className="flex flex-col gap-2">
         <div className="flex items-start gap-3">

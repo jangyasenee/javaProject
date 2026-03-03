@@ -1,18 +1,17 @@
-
-
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { Eye, EyeOff, ImagePlus } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { Eye, EyeOff, ImagePlus } from "lucide-react";
+import { motion } from "framer-motion";
+import axios from "axios";
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
-    username: '',
-    nickname: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+    username: "",
+    nickname: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
 
   const [profileImage, setProfileImage] = useState(null);
@@ -42,33 +41,42 @@ const SignUp = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      toast.error('Passwords do not match.');
+      toast.error("Passwords do not match.");
       return;
     }
 
     try {
-      const userData = { ...formData, profileImage: previewImage };
-      localStorage.setItem('logindetails', JSON.stringify(userData));
-      toast.success('SignUp successful!');
-      navigate('/signin');
+      const { confirmPassword, ...payload } = formData;
+
+      const response = await axios.post("http://localhost:3000/users", payload);
+
+      console.log(response.data);
+
+      toast.success("SignUp successful!");
+      navigate("/user/signin");
     } catch (error) {
       console.error(error);
-      toast.error('Something went wrong.');
+
+      if (error.response) {
+        toast.error("Signup failed");
+      } else {
+        toast.error("Server error");
+      }
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row font-sans bg-gradient-to-tr from-blue-50 to-blue-100">
-
       {/* Left Panel */}
       <div className="lg:w-1/2 flex items-center justify-center bg-blue-700 text-white py-20 px-10 text-center">
         <div>
           <h2 className="text-5xl font-extrabold mb-4 animate-pulse">
-            Welcome Back{formData.nickname ? `, ${formData.nickname}!` : ' User!'}
+            Welcome Back
+            {formData.nickname ? `, ${formData.nickname}!` : " User!"}
           </h2>
           <p className="text-lg mb-6">
             To keep connected with us, please login with your personal info.
@@ -115,8 +123,12 @@ const SignUp = () => {
             )}
           </div>
 
-          <h2 className="text-3xl font-bold text-center text-blue-800 mb-2">Create Account</h2>
-          <p className="text-center text-gray-500 mb-6">Or use your email for registration</p>
+          <h2 className="text-3xl font-bold text-center text-blue-800 mb-2">
+            Create Account
+          </h2>
+          <p className="text-center text-gray-500 mb-6">
+            Or use your email for registration
+          </p>
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             {/* Username */}
@@ -154,7 +166,7 @@ const SignUp = () => {
             {/* Password */}
             <div className="relative">
               <input
-                type={showPassword.password ? 'text' : 'password'}
+                type={showPassword.password ? "text" : "password"}
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
@@ -171,14 +183,18 @@ const SignUp = () => {
                 }
                 className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-600 hover:text-blue-500"
               >
-                {showPassword.password ? <EyeOff size={20} /> : <Eye size={20} />}
+                {showPassword.password ? (
+                  <EyeOff size={20} />
+                ) : (
+                  <Eye size={20} />
+                )}
               </span>
             </div>
 
             {/* Confirm Password */}
             <div className="relative">
               <input
-                type={showPassword.confirmPassword ? 'text' : 'password'}
+                type={showPassword.confirmPassword ? "text" : "password"}
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
@@ -195,7 +211,11 @@ const SignUp = () => {
                 }
                 className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer text-gray-600 hover:text-blue-500"
               >
-                {showPassword.confirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                {showPassword.confirmPassword ? (
+                  <EyeOff size={20} />
+                ) : (
+                  <Eye size={20} />
+                )}
               </span>
             </div>
 

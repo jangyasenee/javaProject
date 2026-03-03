@@ -273,8 +273,8 @@ const PointItem = ({ point }) => {
       point.type === "syntax"
         ? "Syntax:"
         : point.type === "example"
-        ? "Example:"
-        : "Code:";
+          ? "Example:"
+          : "Code:";
     return (
       <li className="flex flex-col gap-2">
         <div className="flex items-start gap-3">

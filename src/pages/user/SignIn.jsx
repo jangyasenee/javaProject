@@ -1,10 +1,10 @@
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
 import { motion } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
+import axios from "axios";
 
 const SignIn = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -14,27 +14,25 @@ const SignIn = () => {
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const storedUser = JSON.parse(localStorage.getItem("logindetails"));
     const token = "ekwokd30i93rk20o121enmmfoe3";
+    localStorage.setItem("jwt_token", token);
 
-    if (!storedUser) {
-      toast.error("No user found. Please sign up first.");
-      return;
-    }
+    try {
+      const response = await axios.get("http://localhost:3000/users", formData);
 
-    if (
-      formData.email === storedUser.email &&
-      formData.password === storedUser.password
-    ) {
       toast.success("Login successful!");
+
       setTimeout(() => {
-        localStorage.setItem("jwttoken", token);
         navigate("/dashboard");
       }, 1500);
-    } else {
-      toast.error("Invalid email or password.");
+    } catch (error) {
+      if (error.response) {
+        toast.error("Invalid email or password");
+      } else {
+        toast.error("Server error. Please try again.");
+      }
     }
   };
 
@@ -45,7 +43,9 @@ const SignIn = () => {
       {/* Left Panel */}
       <div className="lg:w-1/2 flex items-center justify-center py-20 px-10 bg-blue-600 text-white text-center">
         <div>
-          <h2 className="text-5xl font-extrabold mb-4 animate-pulse">Hello, Friend!</h2>
+          <h2 className="text-5xl font-extrabold mb-4 animate-pulse">
+            Hello, Friend!
+          </h2>
           <p className="text-lg mb-6">
             Enter your personal details and start your journey with us.
           </p>
@@ -66,8 +66,12 @@ const SignIn = () => {
           transition={{ duration: 0.8 }}
           className="w-full max-w-md bg-white rounded-xl shadow-xl p-8"
         >
-          <h2 className="text-3xl font-bold text-center text-blue-800 mb-2">Sign In</h2>
-          <p className="text-center text-gray-500 mb-6">Use your email and password</p>
+          <h2 className="text-3xl font-bold text-center text-blue-800 mb-2">
+            Sign In
+          </h2>
+          <p className="text-center text-gray-500 mb-6">
+            Use your email and password
+          </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
